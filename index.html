@@ -1,0 +1,829 @@
+
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Artesanías Andinas</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+--brown:#432b20;
+--rust:#a84f2b;
+--gold:#e5b65b;
+--cream:#fbf6ed;
+--green:#405b46;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+html{scroll-behavior:smooth}
+
+body{
+font-family:'DM Sans',sans-serif;
+background:var(--cream);
+color:#2e2925;
+line-height:1.6;
+}
+
+a{text-decoration:none;color:inherit}
+
+.topbar{
+background:var(--brown);
+color:#f8e9d2;
+text-align:center;
+padding:9px;
+font-size:12px;
+letter-spacing:1px;
+}
+
+header{
+position:sticky;
+top:0;
+z-index:20;
+background:#fffaf3;
+border-bottom:1px solid #eadcc9;
+}
+
+.nav{
+max-width:1180px;
+margin:auto;
+padding:15px 22px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:20px;
+}
+
+.logo{
+font-family:'Playfair Display',serif;
+font-size:23px;
+font-weight:800;
+color:var(--brown);
+}
+
+.logo span{
+display:block;
+font:600 9px 'DM Sans';
+letter-spacing:3px;
+color:var(--rust);
+}
+
+nav{
+display:flex;
+align-items:center;
+gap:22px;
+font-size:13px;
+font-weight:700;
+}
+
+nav a:hover{color:var(--rust)}
+
+.btn{
+display:inline-block;
+border:0;
+border-radius:5px;
+padding:12px 19px;
+background:var(--rust);
+color:white;
+font-weight:700;
+cursor:pointer;
+}
+
+.btn:hover{background:var(--brown)}
+
+.hero{
+min-height:590px;
+display:flex;
+align-items:center;
+color:white;
+background:
+linear-gradient(90deg,rgba(35,23,17,.85),rgba(35,23,17,.25)),
+url('https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=1900&q=85')
+center/cover;
+}
+
+.hero-inner{
+max-width:1180px;
+margin:auto;
+padding:80px 25px;
+width:100%;
+}
+
+.eyebrow{
+font-size:11px;
+letter-spacing:3px;
+color:var(--gold);
+font-weight:700;
+}
+
+.hero h1{
+font:800 clamp(42px,6vw,76px)/1.04 'Playfair Display',serif;
+max-width:680px;
+margin:18px 0;
+}
+
+.hero p{
+max-width:490px;
+color:#f4e9dc;
+margin-bottom:28px;
+}
+
+.section{
+max-width:1180px;
+margin:auto;
+padding:75px 22px;
+}
+
+.section-head{
+text-align:center;
+max-width:650px;
+margin:0 auto 38px;
+}
+
+.section-head .eyebrow{color:var(--rust)}
+
+h2{
+font:700 clamp(30px,4vw,43px)/1.15 'Playfair Display',serif;
+color:var(--brown);
+margin:10px 0 13px;
+}
+
+.section-head p{color:#76685d;font-size:14px}
+
+.features{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:18px;
+margin:-35px 20px 0;
+position:relative;
+}
+
+.feature{
+background:white;
+padding:25px;
+border-radius:8px;
+box-shadow:0 12px 35px #3e28151a;
+text-align:center;
+}
+
+.feature .symbol{font-size:27px}
+.feature h3{color:var(--brown);margin:8px}
+.feature p{font-size:12px;color:#7c7067}
+
+.about{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:45px;
+align-items:center;
+}
+
+.about-img{
+height:420px;
+width:100%;
+object-fit:cover;
+border-radius:8px;
+}
+
+.about-copy p{
+color:#6f6258;
+margin:15px 0;
+}
+
+.pill{
+display:inline-block;
+padding:7px 12px;
+border-radius:30px;
+background:#f0dfc8;
+color:var(--rust);
+font-size:11px;
+font-weight:700;
+}
+
+.toolbar{
+display:flex;
+flex-wrap:wrap;
+gap:12px;
+justify-content:space-between;
+margin-bottom:24px;
+}
+
+.filters{
+display:flex;
+flex-wrap:wrap;
+gap:8px;
+}
+
+.filter{
+border:1px solid #d9c8b3;
+background:transparent;
+padding:9px 14px;
+border-radius:30px;
+color:#675548;
+cursor:pointer;
+font-weight:600;
+}
+
+.filter.active,.filter:hover{
+background:var(--brown);
+color:white;
+}
+
+.search{
+border:1px solid #ddcdbb;
+background:white;
+border-radius:30px;
+padding:10px 15px;
+min-width:220px;
+font:inherit;
+}
+
+.products{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:19px;
+}
+
+.card{
+background:white;
+border-radius:9px;
+overflow:hidden;
+box-shadow:0 5px 20px #422b1710;
+transition:.25s;
+display:flex;
+flex-direction:column;
+}
+
+.card:hover{
+transform:translateY(-5px);
+box-shadow:0 12px 28px #422b1720;
+}
+
+.card-img{
+height:215px;
+width:100%;
+object-fit:cover;
+background:#efe3d1;
+}
+
+.card-body{
+padding:16px;
+display:flex;
+flex-direction:column;
+flex:1;
+}
+
+.category{
+font-size:10px;
+text-transform:uppercase;
+letter-spacing:1.4px;
+color:var(--rust);
+font-weight:700;
+}
+
+.card h3{
+font:700 19px 'Playfair Display';
+color:var(--brown);
+margin:5px 0;
+}
+
+.card p{
+font-size:12px;
+color:#81756c;
+min-height:39px;
+}
+
+.card-bottom{
+display:flex;
+align-items:center;
+justify-content:space-between;
+margin-top:14px;
+}
+
+.price{
+font-size:19px;
+font-weight:800;
+color:var(--rust);
+}
+
+.add{
+background:var(--brown);
+color:white;
+border:0;
+border-radius:4px;
+padding:9px 12px;
+font-weight:700;
+cursor:pointer;
+}
+
+.add:hover{background:var(--rust)}
+
+.banner{
+background:var(--green);
+color:white;
+text-align:center;
+padding:62px 20px;
+}
+
+.banner h2{color:white}
+.banner p{color:#e1e9df;margin-bottom:18px}
+.banner .btn{background:var(--gold);color:var(--brown)}
+
+.contact-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:35px;
+}
+
+.contact-card{
+background:white;
+padding:28px;
+border-radius:9px;
+}
+
+.contact-card p{
+color:#6d6056;
+margin:10px 0;
+font-size:14px;
+}
+
+form input,form textarea{
+width:100%;
+padding:13px;
+margin:7px 0;
+border:1px solid #dfd1c1;
+border-radius:5px;
+font:inherit;
+background:#fffdf9;
+}
+
+form textarea{
+min-height:110px;
+resize:vertical;
+}
+
+.map{
+width:100%;
+height:280px;
+border:0;
+border-radius:8px;
+margin-top:15px;
+}
+
+footer{
+background:var(--brown);
+color:#f4e8d8;
+padding:42px 22px;
+text-align:center;
+}
+
+footer .logo{color:white}
+footer p{font-size:12px;color:#d8c6b2;margin-top:12px}
+
+.float-wa{
+position:fixed;
+right:20px;
+bottom:20px;
+background:#1c9b56;
+color:white;
+padding:14px 18px;
+border-radius:40px;
+z-index:30;
+box-shadow:0 5px 20px #0003;
+font-size:13px;
+font-weight:700;
+}
+
+.empty{
+text-align:center;
+color:#76685d;
+padding:35px;
+grid-column:1/-1;
+}
+
+@media(max-width:900px){
+.products{grid-template-columns:repeat(3,1fr)}
+nav{gap:12px}
+}
+
+@media(max-width:650px){
+.nav{flex-wrap:wrap;justify-content:center}
+nav{width:100%;justify-content:center;flex-wrap:wrap;font-size:12px}
+.hero{min-height:520px}
+.features{grid-template-columns:1fr;margin:18px}
+.about,.contact-grid{grid-template-columns:1fr}
+.about-img{height:290px}
+.products{grid-template-columns:repeat(2,1fr)}
+.card-img{height:155px}
+.section{padding:55px 16px}
+.search{width:100%}
+}
+
+@media(max-width:390px){
+.products{grid-template-columns:1fr}
+.card-img{height:220px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="topbar">
+✦ HECHO A MANO EN ECUADOR · ENVÍOS A TODO EL PAÍS ✦
+</div>
+
+<header>
+<div class="nav">
+
+<a class="logo" href="#inicio">
+ARTESANÍAS ANDINAS
+<span>TRADICIÓN QUE INSPIRA</span>
+</a>
+
+<nav>
+<a href="#inicio">Inicio</a>
+<a href="#nosotros">Nosotros</a>
+<a href="#productos">Catálogo</a>
+<a href="#promociones">Promociones</a>
+<a href="#contacto">Contacto</a>
+</nav>
+
+<a class="btn" href="#productos">Explorar productos</a>
+
+</div>
+</header>
+
+<main>
+
+<!-- INICIO -->
+<section class="hero" id="inicio">
+<div class="hero-inner">
+
+<div class="eyebrow">IDENTIDAD · CULTURA · ARTESANÍA</div>
+
+<h1>El arte de nuestras raíces, hecho a mano.</h1>
+
+<p>
+Descubre piezas únicas inspiradas en los colores,
+saberes y tradiciones de los Andes ecuatorianos.
+Cada artesanía cuenta una historia.
+</p>
+
+<a class="btn" href="#productos">Descubrir catálogo</a>
+
+</div>
+</section>
+
+<!-- CARACTERÍSTICAS -->
+<div class="features">
+
+<article class="feature">
+<div class="symbol">✧</div>
+<h3>Hecho a mano</h3>
+<p>Piezas elaboradas con dedicación y creatividad.</p>
+</article>
+
+<article class="feature">
+<div class="symbol">⌂</div>
+<h3>Orgullo ecuatoriano</h3>
+<p>Inspiración en nuestras culturas y tradiciones.</p>
+</article>
+
+<article class="feature">
+<div class="symbol">♡</div>
+<h3>Compra con propósito</h3>
+<p>Apoya el trabajo y el talento artesanal.</p>
+</article>
+
+</div>
+
+<!-- NOSOTROS -->
+<section class="section about" id="nosotros">
+
+<img class="about-img"
+src="https://images.unsplash.com/photo-1452860606245-08befc0ff44b?auto=format&fit=crop&w=1000&q=85"
+alt="Artesanías hechas a mano">
+
+<div class="about-copy">
+
+<span class="pill">NUESTRA HISTORIA</span>
+
+<h2>Tradición que se transforma en arte</h2>
+
+<p>
+Artesanías Andinas es un emprendimiento dedicado a
+promover productos artesanales inspirados en la
+riqueza cultural del Ecuador.
+</p>
+
+<p><b>Misión:</b> ofrecer artículos artesanales de calidad
+que transmitan identidad, creatividad y tradición.</p>
+
+<p><b>Visión:</b> ser un emprendimiento reconocido por
+compartir la belleza de la artesanía ecuatoriana.</p>
+
+<a class="btn" href="#contacto">Contáctanos</a>
+
+</div>
+</section>
+
+<!-- CATÁLOGO -->
+<section class="section" id="productos">
+
+<div class="section-head">
+<span class="eyebrow">PIEZAS CON IDENTIDAD</span>
+<h2>Nuestro catálogo</h2>
+<p>
+Encuentra ese detalle especial. Explora nuestras categorías
+y consulta tus productos favoritos.
+</p>
+</div>
+
+<div class="toolbar">
+
+<div class="filters">
+<button class="filter active" data-cat="Todos">Todos</button>
+<button class="filter" data-cat="Textiles">Textiles</button>
+<button class="filter" data-cat="Decoración">Decoración</button>
+<button class="filter" data-cat="Accesorios">Accesorios</button>
+<button class="filter" data-cat="Cerámica">Cerámica</button>
+</div>
+
+<input class="search" id="buscar"
+type="search" placeholder="Buscar un producto...">
+
+</div>
+
+<div class="products" id="productosLista"></div>
+
+</section>
+
+<!-- PROMOCIONES -->
+<section class="banner" id="promociones">
+
+<span class="eyebrow">DETALLES QUE ENAMORAN</span>
+
+<h2>Regala cultura, comparte tradición</h2>
+
+<p>
+Consulta por combos, pedidos especiales y promociones
+para fechas importantes.
+</p>
+
+<a class="btn" href="#contacto">Solicitar información</a>
+
+</section>
+
+<!-- CONTACTO -->
+<section class="section" id="contacto">
+
+<div class="section-head">
+<span class="eyebrow">ESTAMOS PARA AYUDARTE</span>
+<h2>Hablemos de tu próxima artesanía</h2>
+<p>
+Escríbenos para consultar precios, disponibilidad
+o realizar un pedido.
+</p>
+</div>
+
+<div class="contact-grid">
+
+<div class="contact-card">
+
+<h3>Información de contacto</h3>
+
+<p>📍 Ecuador</p>
+<p>☎ 099 999 9999</p>
+<p>✉ artesaniasandinas@gmail.com</p>
+<p>🕘 Lunes a sábado · 09:00 a 18:00</p>
+
+<a class="btn" id="waContacto" target="_blank">
+Escribir por WhatsApp
+</a>
+
+<iframe class="map"
+src="https://maps.google.com/maps?q=Ecuador&t=&z=5&output=embed"
+loading="lazy"
+title="Mapa de Ecuador">
+</iframe>
+
+</div>
+
+<div class="contact-card">
+
+<h3>Envíanos un mensaje</h3>
+
+<form id="formContacto">
+
+<input id="nombreCliente"
+placeholder="Tu nombre" required>
+
+<input id="emailCliente"
+type="email"
+placeholder="Tu correo electrónico" required>
+
+<textarea id="mensajeCliente"
+placeholder="¿Qué producto te interesa?"
+required></textarea>
+
+<button class="btn" type="submit">
+Enviar consulta
+</button>
+
+</form>
+
+</div>
+</div>
+</section>
+
+</main>
+
+<footer>
+
+<a class="logo" href="#inicio">
+ARTESANÍAS ANDINAS
+<span>TRADICIÓN QUE INSPIRA</span>
+</a>
+
+<p>
+Celebramos el talento, la cultura y las manos creadoras del Ecuador.
+</p>
+
+<p>© 2026 Artesanías Andinas · Todos los derechos reservados.</p>
+
+</footer>
+
+<a class="float-wa" id="waFlotante" target="_blank">
+☏ WhatsApp
+</a>
+
+<script>
+
+// CAMBIA ESTE NÚMERO POR EL WHATSAPP REAL
+const WHATSAPP = "593999999999";
+
+// LISTA DE PRODUCTOS
+const productos = [
+
+{n:"Sombrero de paja",c:"Accesorios",p:22,d:"Sombrero tradicional inspirado en los tejedores ecuatorianos.",i:"photo-1521369909029-2afed882baee"},
+
+{n:"Vasija decorativa",c:"Cerámica",p:18,d:"Pieza decorativa artesanal para el hogar.",i:"photo-1578749556568-bc2c40e68b61"},
+
+{n:"Collar de colores",c:"Accesorios",p:9,d:"Accesorio artesanal lleno de color.",i:"photo-1611652022419-a9419f74343d"},
+
+{n:"Canasta tejida",c:"Decoración",p:14,d:"Canasta tejida a mano para decorar tu hogar.",i:"photo-1590736969955-71cc94901144"},
+
+{n:"Tapiz andino",c:"Textiles",p:28,d:"Textil decorativo inspirado en patrones andinos.",i:"photo-1606760227091-3dd870d97f1d"},
+
+{n:"Pulsera artesanal",c:"Accesorios",p:6,d:"Pulsera de estilo artesanal.",i:"photo-1573408301185-9146fe634ad0"},
+
+{n:"Figura de madera",c:"Decoración",p:16,d:"Figura decorativa inspirada en la naturaleza.",i:"photo-1513519245088-0e12902e5a38"},
+
+{n:"Plato de cerámica",c:"Cerámica",p:17,d:"Plato decorativo para tu hogar.",i:"photo-1493106641515-6b5631de4bb9"},
+
+{n:"Bufanda tejida",c:"Textiles",p:20,d:"Accesorio textil inspirado en los Andes.",i:"photo-1601924994987-69e26d50dc26"},
+
+{n:"Bolso artesanal",c:"Textiles",p:24,d:"Bolso de estilo tradicional.",i:"photo-1548036328-c9fa89d128fa"},
+
+{n:"Aretes artesanales",c:"Accesorios",p:8,d:"Aretes originales para complementar tu estilo.",i:"photo-1535632066927-ab7c9ab60908"},
+
+{n:"Jarrón de barro",c:"Cerámica",p:21,d:"Jarrón decorativo de estilo rústico.",i:"photo-1578500494198-246f612d3b3d"},
+
+{n:"Camino de mesa",c:"Textiles",p:19,d:"Detalle textil para decorar tu mesa.",i:"photo-1600210492486-724fe5c67fb0"},
+
+{n:"Cesta multiuso",c:"Decoración",p:12,d:"Cesta tejida para organizar tus espacios.",i:"photo-1490312278390-ab64016e0aa9"},
+
+{n:"Adorno artesanal",c:"Decoración",p:13,d:"Adorno especial para decorar tu hogar.",i:"photo-1490312278390-ab64016e0aa9"},
+
+{n:"Poncho tradicional",c:"Textiles",p:35,d:"Prenda inspirada en la vestimenta andina.",i:"photo-1618354691373-d851c5c3a990"}
+
+];
+
+// MOSTRAR PRODUCTOS
+const lista = document.getElementById("productosLista");
+
+let categoriaActual = "Todos";
+
+function render(){
+
+const q = document.getElementById("buscar").value.toLowerCase().trim();
+
+const filtrados = productos.filter(x =>
+(categoriaActual === "Todos" || x.c === categoriaActual) &&
+(x.n.toLowerCase().includes(q) || x.d.toLowerCase().includes(q))
+);
+
+lista.innerHTML = "";
+
+if(!filtrados.length){
+lista.innerHTML = '<div class="empty">No encontramos productos con esa búsqueda.</div>';
+return;
+}
+
+filtrados.forEach(x => {
+
+const card = document.createElement("article");
+card.className = "card";
+
+const img = document.createElement("img");
+img.className = "card-img";
+img.loading = "lazy";
+img.alt = x.n;
+img.src = `https://images.unsplash.com/${x.i}?auto=format&fit=crop&w=700&q=80`;
+
+const body = document.createElement("div");
+body.className = "card-body";
+
+const cat = document.createElement("span");
+cat.className = "category";
+cat.textContent = x.c;
+
+const title = document.createElement("h3");
+title.textContent = x.n;
+
+const desc = document.createElement("p");
+desc.textContent = x.d;
+
+const bottom = document.createElement("div");
+bottom.className = "card-bottom";
+
+const price = document.createElement("span");
+price.className = "price";
+price.textContent = "$" + x.p.toFixed(2);
+
+const btn = document.createElement("button");
+btn.className = "add";
+btn.textContent = "Consultar";
+
+btn.onclick = () => {
+const msg = `Hola, me interesa ${x.n} ($${x.p.toFixed(2)}). ¿Está disponible?`;
+window.open(
+`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`,
+"_blank"
+);
+};
+
+bottom.append(price,btn);
+body.append(cat,title,desc,bottom);
+card.append(img,body);
+lista.append(card);
+
+});
+
+}
+
+// FILTROS
+document.querySelectorAll(".filter").forEach(b => {
+
+b.addEventListener("click",() => {
+
+document.querySelectorAll(".filter").forEach(x =>
+x.classList.remove("active")
+);
+
+b.classList.add("active");
+categoriaActual = b.dataset.cat;
+render();
+
+});
+
+});
+
+// BUSCADOR
+document.getElementById("buscar").addEventListener("input",render);
+
+// WHATSAPP
+const wa = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent("Hola, deseo información sobre sus artesanías.")}`;
+
+document.getElementById("waContacto").href = wa;
+document.getElementById("waFlotante").href = wa;
+
+// FORMULARIO
+document.getElementById("formContacto").addEventListener("submit",e => {
+
+e.preventDefault();
+
+const nombre = document.getElementById("nombreCliente").value;
+const correo = document.getElementById("emailCliente").value;
+const mensaje = document.getElementById("mensajeCliente").value;
+
+const texto = `Hola, soy ${nombre}. Mi correo es ${correo}. ${mensaje}`;
+
+window.open(
+`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(texto)}`,
+"_blank"
+);
+
+});
+
+// INICIAR CATÁLOGO
+render();
+
+</script>
+
+</body>
+</html>
